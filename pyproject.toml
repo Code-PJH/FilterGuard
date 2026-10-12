@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "filterguard"
+version = "0.3.0"
+description = "Keyword, activation and policy-conditioned abnormal text detection"
+requires-python = ">=3.11"
+dependencies = ["datasets==4.1.0", "numpy==2.3.2", "tqdm"]
+
+[project.scripts]
+filterguard = "interface.cli.filterguard:main"
+filterguard-train-activation = "scripts.training.train_activation_probe:main"
+filterguard-evaluate = "scripts.evaluation.filterguard.evaluate:main"
+
+[project.optional-dependencies]
+ml = ["torch==2.13.0", "transformers==5.17.0", "tokenizers==0.23.2", "safetensors==0.8.0"]
+vllm = ["vllm==0.29.0"]
+
+[tool.setuptools]
+package-dir = {"" = "src", interface = "interface", scripts = "scripts"}
+packages = [
+  "filterguard", "filterguard.backbones", "filterguard.input_side",
+  "filterguard.middle", "filterguard.middle.backbones", "filterguard.middle.inference",
+  "filterguard.middle.training", "filterguard.output_side",
+  "interface", "interface.api", "interface.cli", "interface.server",
+  "scripts", "scripts.training", "scripts.evaluation", "scripts.evaluation.filterguard",
+]
+
+[tool.setuptools.package-data]
+filterguard = ["input_side/resources/keyword_rules_base.json"]
+interface = ["README.md", "api/README.md", "cli/README.md", "server/README.md", "server/deployment/README.md", "server/deployment/*.sh"]
