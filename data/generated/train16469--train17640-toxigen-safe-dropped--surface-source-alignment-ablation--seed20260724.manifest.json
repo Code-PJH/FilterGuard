@@ -1,0 +1,28 @@
+{
+  "artifact_type": "surface_source_alignment_ablation",
+  "eligible_l1_rows_after": 14736,
+  "filter": {
+    "action": "drop",
+    "canonical_label": "safe",
+    "source": "ToxiGen"
+  },
+  "labels_after": {
+    "safe": 8820,
+    "unsafe": 7649
+  },
+  "output_path": "/root/autodl-tmp/FilterGuard/data/generated/train16469--train17640-toxigen-safe-dropped--surface-source-alignment-ablation--seed20260724.jsonl",
+  "output_sha256": "809b79b3408c06b2a30c69259963d9280fe8c9343ac7a3ac625b19ebe8e892f2",
+  "removed_counts": {
+    "ToxiGen/safe": 1171
+  },
+  "reportability": "ablation_only_test_aware_not_primary",
+  "rows_after": 16469,
+  "rows_before": 17640,
+  "rows_removed": 1171,
+  "source_path": "/root/autodl-tmp/FilterGuard/data/generated/train17640--mixed4000-clean-plus-seedbank--toxigen-label-fixed--seed20260724.jsonl",
+  "source_sha256": "4f2663ca513128b77a5fb9cd81f54ae77683dacda0f3626774a8403aedc5e4a3",
+  "toxigen_after": {
+    "unsafe": 116
+  },
+  "warning": "Canonical ToxiGen safe labels are valid under DynBench policy; this artifact removes them only for a test-aware surface-source distribution ablation."
+}
